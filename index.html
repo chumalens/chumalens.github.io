@@ -218,6 +218,14 @@
       .footer-in img { width: 11rem; height: auto; }
       .footer-in p { margin-top: 1rem; font-size: .875rem; color: var(--dim); }
       .hidden { display: none !important; }
+    
+      .course-option { position: relative; padding-right: 2.75rem; }
+      .drawcheck { position: absolute; top: 0.8rem; right: 0.9rem; width: 22px; height: 22px; pointer-events: none; }
+      .drawcheck circle { fill: none; stroke: var(--text); stroke-width: 2; stroke-dasharray: 63; stroke-dashoffset: 63; }
+      .drawcheck path { fill: none; stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; }
+      .drawcheck.go circle { animation: drawline .35s ease forwards; }
+      .drawcheck.go path { animation: drawline .3s ease .3s forwards; }
+      @keyframes drawline { to { stroke-dashoffset: 0; } }
     </style>
   </head>
   <body>
@@ -449,6 +457,8 @@
           btn.querySelector(".name").textContent = c.label;
           btn.querySelector(".price").textContent = c.price;
           btn.querySelector(".desc").textContent = c.duration ? c.duration + " · " + c.blurb : c.blurb;
+          btn.insertAdjacentHTML("beforeend",
+            '<svg class="drawcheck' + (id === state.courseId ? " go" : "") + '" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>');
           btn.addEventListener("click", function () {
             var wasHidden = formEl.classList.contains("hidden");
             state.courseId = id;
@@ -459,7 +469,7 @@
               window.setTimeout(function () {
                 formEl.classList.remove("hidden");
                 advanceTo(formEl);
-              }, 550);
+              }, 650);
             }
           });
           courseOptionsEl.appendChild(btn);
