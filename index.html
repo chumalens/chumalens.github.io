@@ -391,6 +391,7 @@
             <p class="p-name">Tsuyoshi</p>
             <p class="p-role">Photographer · Canberra</p>
             <p class="p-bio">I&rsquo;m a Canberra-based photographer shooting couples, families, events and portraits. My sessions are relaxed and unhurried &mdash; we&rsquo;ll talk through what you&rsquo;re after first, over a coffee in Canberra or a video call, so the shoot itself feels easy.</p>
+            <p class="p-bio">Languages spoken: English · Japanese</p>
           </div>
         </div>
       </section>
@@ -449,10 +450,17 @@
           btn.querySelector(".price").textContent = c.price;
           btn.querySelector(".desc").textContent = c.duration ? c.duration + " · " + c.blurb : c.blurb;
           btn.addEventListener("click", function () {
+            var wasHidden = formEl.classList.contains("hidden");
             state.courseId = id;
             renderCourses();
-            formEl.classList.remove("hidden");
-            advanceTo(formEl);
+            if (wasHidden) {
+              // Brief pause so the visitor can see which session they picked
+              // before the form opens and the page scrolls to it.
+              window.setTimeout(function () {
+                formEl.classList.remove("hidden");
+                advanceTo(formEl);
+              }, 550);
+            }
           });
           courseOptionsEl.appendChild(btn);
         });
