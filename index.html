@@ -407,13 +407,13 @@
       "use strict";
 
       var COURSES = {
-        couples:   { label: "Couples",   minutes: 60,  price: "From A$150", duration: "1 hour",
+        couples:   { label: "Couples",   minutes: 60,  price: "From A$150", duration: "From 1 hour",
                      blurb: "Relaxed portraits of the two of you around Canberra. Maternity sessions are welcome too." },
-        families:  { label: "Families",  minutes: 60,  price: "From A$200", duration: "1 hour",
+        families:  { label: "Families",  minutes: 60,  price: "From A$200", duration: "From 1 hour",
                      blurb: "Natural family photos, kids and grandparents included." },
-        events:    { label: "Events",    minutes: 120, price: "From A$400", duration: "2 hours",
+        events:    { label: "Events",    minutes: 120, price: "Price on request", duration: "",
                      blurb: "Parties, gigs, live performance and gatherings, covered start to finish." },
-        portraits: { label: "Portraits", minutes: 30,  price: "From A$100", duration: "30 minutes",
+        portraits: { label: "Portraits", minutes: 30,  price: "From A$100", duration: "From 30 minutes",
                      blurb: "A short session for headshots and profile photos." }
       };
       var COURSE_ORDER = ["couples", "families", "events", "portraits"];
@@ -447,7 +447,7 @@
             '<span class="desc"></span>';
           btn.querySelector(".name").textContent = c.label;
           btn.querySelector(".price").textContent = c.price;
-          btn.querySelector(".desc").textContent = c.duration + " · " + c.blurb;
+          btn.querySelector(".desc").textContent = c.duration ? c.duration + " · " + c.blurb : c.blurb;
           btn.addEventListener("click", function () {
             state.courseId = id;
             renderCourses();
@@ -486,7 +486,7 @@
         var payload = {
           "_subject": "New booking request – Chumalens",
           "_replyto": email,
-          "Session": course.label + " (" + course.duration + ", " + course.price + ")",
+          "Session": course.label + " (" + (course.duration ? course.duration + ", " + course.price : course.price) + ")",
           "Name": name,
           "Email": email,
           "Phone": phone || "—",
