@@ -228,7 +228,7 @@
         </a>
         <nav class="site-nav" aria-label="Site">
           <button type="button" class="nav-link" data-scroll="sessions">Sessions</button>
-          <button type="button" class="btn-book-nav" data-scroll="book">Book</button>
+          <button type="button" class="btn-book-nav" data-scroll="book">Enquire</button>
         </nav>
       </div>
     </header>
@@ -257,7 +257,7 @@
             <div class="card-body">
               <h3>Couples</h3>
               <p class="card-blurb">Relaxed portraits of the two of you around Canberra. Maternity sessions are welcome too.</p>
-              <button type="button" class="btn-card" data-book-course="couples">Book Couples</button>
+              <button type="button" class="btn-card" data-book-course="couples">Enquire</button>
             </div>
           </article>
           <article class="card">
@@ -265,7 +265,7 @@
             <div class="card-body">
               <h3>Families</h3>
               <p class="card-blurb">Natural family photos, kids and grandparents included.</p>
-              <button type="button" class="btn-card" data-book-course="families">Book Families</button>
+              <button type="button" class="btn-card" data-book-course="families">Enquire</button>
             </div>
           </article>
           <article class="card">
@@ -273,7 +273,7 @@
             <div class="card-body">
               <h3>Events</h3>
               <p class="card-blurb">Parties, gigs, live performance and gatherings, covered start to finish.</p>
-              <button type="button" class="btn-card" data-book-course="events">Book Events</button>
+              <button type="button" class="btn-card" data-book-course="events">Enquire</button>
             </div>
           </article>
           <article class="card">
@@ -281,7 +281,7 @@
             <div class="card-body">
               <h3>Portraits</h3>
               <p class="card-blurb">A short session for headshots and profile photos.</p>
-              <button type="button" class="btn-card" data-book-course="portraits">Book Portraits</button>
+              <button type="button" class="btn-card" data-book-course="portraits">Enquire</button>
             </div>
           </article>
         </div>
@@ -293,16 +293,21 @@
         <ol class="steps">
           <li>
             <p class="num">01</p>
-            <h3>Send a request</h3>
-            <p class="desc">Send a booking request below, or reach out by email or Instagram DM. We'll get back to you by email to confirm the details.</p>
+            <h3>Enquire</h3>
+            <p class="desc">Send an enquiry below, or reach out by email or Instagram DM. A rough idea of when you'd like to shoot and what you have in mind is plenty.</p>
           </li>
           <li>
             <p class="num">02</p>
+            <h3>Let's talk</h3>
+            <p class="desc">We'll work out the details together — on a video call (Zoom), over coffee in Canberra, or just by text over email or Instagram DM if you're short on time.</p>
+          </li>
+          <li>
+            <p class="num">03</p>
             <h3>Shoot</h3>
             <p class="desc">We meet at your spot in Canberra and shoot in a relaxed, unposed way — no stiff posing required.</p>
           </li>
           <li>
-            <p class="num">03</p>
+            <p class="num">04</p>
             <h3>Delivery</h3>
             <p class="desc">Your edited photos arrive in a private online gallery, ready to download and share.</p>
           </li>
@@ -311,8 +316,8 @@
 
       <!-- Booking -->
       <section class="block" id="book" aria-labelledby="book-heading">
-        <h2 class="section-title" id="book-heading">Book a session</h2>
-        <p class="section-lede">Choose a session, pick a free start time, and send a request.</p>
+        <h2 class="section-title" id="book-heading">Enquire</h2>
+        <p class="section-lede">Choose a session type and tell me what you're thinking — no need to lock in a date yet.</p>
 
         <div class="booking" id="booking-area">
           <!-- Success panel -->
@@ -321,11 +326,11 @@
             <h3 style="margin-top:1.5rem;font-size:1.5rem;font-weight:600;letter-spacing:-0.01em">Request sent</h3>
             <p id="success-text" style="margin-top:1rem;line-height:1.6;color:var(--dim)"></p>
             <div class="success-box">
-              <p style="margin:0">Your request has been sent — there's nothing more you need to do. This is a booking request, not a confirmed booking.</p>
-              <p style="margin:.75rem 0 0">We'll be in touch by email at <span id="success-email" style="font-weight:500"></span> to confirm your booking.</p>
-              <p style="margin:.75rem 0 0">You'll receive an email within 30 minutes confirming your provisional booking.</p>
+              <p style="margin:0">Your enquiry has been sent — there's nothing more you need to do.</p>
+              <p style="margin:.75rem 0 0">I'll be in touch by email at <span id="success-email" style="font-weight:500"></span> to talk through the details.</p>
+              <p style="margin:.75rem 0 0">You'll also receive a short email confirming your enquiry has been received.</p>
             </div>
-            <button type="button" class="btn-primary" id="again-btn" style="margin-top:2rem;width:100%">Make another request</button>
+            <button type="button" class="btn-primary" id="again-btn" style="margin-top:2rem;width:100%">Make another enquiry</button>
           </div>
 
           <!-- Form flow -->
@@ -335,26 +340,8 @@
               <div class="course-options" id="course-options"></div>
             </div>
 
-            <div class="step-block" id="step-date">
-              <div class="date-head">
-                <h3 class="step-title">2. Choose a date</h3>
-                <div class="pager">
-                  <button type="button" id="week-prev" aria-label="Previous week">‹</button>
-                  <button type="button" id="week-next" aria-label="Next week">›</button>
-                </div>
-              </div>
-              <div class="date-grid" id="date-grid"></div>
-              <p class="date-caption" id="date-caption"></p>
-            </div>
-
-            <div class="step-block" id="step-time">
-              <h3 class="step-title">3. Choose a start time</h3>
-              <p class="slot-note" id="slot-note"></p>
-              <div id="slot-area"></div>
-            </div>
-
-            <form class="details" id="details-form" novalidate>
-              <h3 class="step-title">4. Your details</h3>
+            <form class="details hidden" id="details-form" novalidate>
+              <h3 class="step-title">2. Tell me about your shoot</h3>
               <div class="field">
                 <label for="bk-name">Name</label>
                 <input id="bk-name" name="name" type="text" autocomplete="name" placeholder="Your full name" />
@@ -364,17 +351,17 @@
                 <input id="bk-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" />
               </div>
               <div class="field">
-                <label for="bk-phone">Phone</label>
+                <label for="bk-phone">Phone <span class="opt">(optional)</span></label>
                 <input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx" />
               </div>
               <div class="field">
-                <label for="bk-note">Anything I should know? <span class="opt">(optional)</span></label>
-                <textarea id="bk-note" name="note" rows="3" placeholder="Location, occasion, number of people…"></textarea>
+                <label for="bk-note">About your shoot</label>
+                <textarea id="bk-note" name="note" rows="8" placeholder="e.g.&#10;• When are you hoping to shoot? A rough idea is fine — &quot;sometime in late January&quot;, or a few dates you're considering&#10;• What's the shoot for? (anniversary, family get-together, an event, a new profile photo…)&#10;• Where would you like to shoot? Any spots in Canberra in mind?&#10;• Seen photos you love? Paste links to images with the feel you're after&#10;• Anything else you'd like me to know"></textarea>
               </div>
               <p class="form-error hidden" id="form-error" role="alert"></p>
               
-              <button type="submit" class="btn-submit" id="submit-btn">Send booking request</button>
-              <p class="submit-note">Your request is sent right here on this page — no email app needed. This is a request, not a confirmed booking. We'll confirm your booking by email, and the final fee will be confirmed then too.</p>
+              <button type="submit" class="btn-submit" id="submit-btn">Send enquiry</button>
+              <p class="submit-note">Your enquiry is sent right here on this page — no email app needed. I'll reply by email to talk through the details and work out a time together.</p>
             </form>
 
             <div class="step-block">
@@ -433,118 +420,13 @@
 
       var EMAIL = "chumalens@gmail.com";
       var FORMSPREE_ENDPOINT = "https://formspree.io/f/xkjbnaed";
-      // Bookable window: from 3 days after today through 365 days after today.
-      var WINDOW_DAYS = 366;
-      var OPEN_MINUTES = 7 * 60;    // 07:00
-      var CLOSE_MINUTES = 24 * 60;  // 24:00
-      var GRID_MINUTES = 30;
-      var BUFFER_MS = 60 * 60 * 1000; // 1 hour clear on each side
 
-      // Busy intervals from the photographer's diary — start/end times only.
-      var BUSY_BLOCKS = [{"start":"2026-12-10T12:00:00+11:00","end":"2026-12-10T17:00:00+11:00"},{"start":"2026-12-11T12:00:00+11:00","end":"2026-12-11T17:00:00+11:00"},{"start":"2026-12-12T12:00:00+11:00","end":"2026-12-12T17:00:00+11:00"},{"start":"2026-12-13T15:00:00+11:00","end":"2026-12-13T16:30:00+11:00"},{"start":"2026-12-13T17:00:00+11:00","end":"2026-12-13T19:00:00+11:00"},{"start":"2026-12-14T10:00:00+11:00","end":"2026-12-14T12:00:00+11:00"},{"start":"2026-12-14T19:00:00+11:00","end":"2026-12-14T21:00:00+11:00"},{"start":"2026-12-15T08:30:00+11:00","end":"2026-12-15T12:00:00+11:00"},{"start":"2026-12-15T12:00:00+11:00","end":"2026-12-15T17:00:00+11:00"},{"start":"2026-12-15T18:00:00+11:00","end":"2026-12-15T20:15:00+11:00"},{"start":"2026-12-16T10:00:00+11:00","end":"2026-12-16T11:00:00+11:00"},{"start":"2026-12-16T12:00:00+11:00","end":"2026-12-16T17:00:00+11:00"},{"start":"2026-12-16T17:30:00+11:00","end":"2026-12-16T20:30:00+11:00"},{"start":"2026-12-17T12:00:00+11:00","end":"2026-12-17T17:00:00+11:00"},{"start":"2026-12-17T19:15:00+11:00","end":"2026-12-17T21:15:00+11:00"},{"start":"2026-12-18T12:00:00+11:00","end":"2026-12-18T17:00:00+11:00"},{"start":"2026-12-18T18:00:00+11:00","end":"2026-12-18T20:00:00+11:00"},{"start":"2026-12-19T12:00:00+11:00","end":"2026-12-19T17:00:00+11:00"},{"start":"2026-12-22T12:00:00+11:00","end":"2026-12-22T17:00:00+11:00"},{"start":"2026-12-23T12:00:00+11:00","end":"2026-12-23T17:00:00+11:00"},{"start":"2026-12-24T12:00:00+11:00","end":"2026-12-24T17:00:00+11:00"},{"start":"2026-12-24T18:00:00+11:00","end":"2026-12-24T19:00:00+11:00"},{"start":"2026-12-26T12:00:00+11:00","end":"2026-12-26T17:00:00+11:00"},{"start":"2026-12-28T10:00:00+11:00","end":"2026-12-28T12:00:00+11:00"},{"start":"2027-01-04T10:00:00+11:00","end":"2027-01-04T12:00:00+11:00"},{"start":"2027-01-05T12:00:00+11:00","end":"2027-01-05T17:00:00+11:00"},{"start":"2027-01-06T12:00:00+11:00","end":"2027-01-06T17:00:00+11:00"},{"start":"2027-01-07T12:00:00+11:00","end":"2027-01-07T17:00:00+11:00"},{"start":"2027-01-08T12:00:00+11:00","end":"2027-01-08T17:00:00+11:00"},{"start":"2027-01-09T12:00:00+11:00","end":"2027-01-09T17:00:00+11:00"},{"start":"2027-01-11T10:00:00+11:00","end":"2027-01-11T12:00:00+11:00"},{"start":"2027-01-11T17:45:00+11:00","end":"2027-01-11T21:15:00+11:00"},{"start":"2027-01-12T12:00:00+11:00","end":"2027-01-12T17:00:00+11:00"},{"start":"2027-01-13T12:00:00+11:00","end":"2027-01-13T17:00:00+11:00"},{"start":"2027-01-13T17:30:00+11:00","end":"2027-01-13T20:30:00+11:00"},{"start":"2027-01-14T12:00:00+11:00","end":"2027-01-14T17:00:00+11:00"},{"start":"2027-01-15T12:00:00+11:00","end":"2027-01-15T17:00:00+11:00"},{"start":"2027-01-16T12:00:00+11:00","end":"2027-01-16T17:00:00+11:00"},{"start":"2027-01-18T10:00:00+11:00","end":"2027-01-18T12:00:00+11:00"},{"start":"2027-01-18T17:45:00+11:00","end":"2027-01-18T21:15:00+11:00"},{"start":"2027-01-19T12:00:00+11:00","end":"2027-01-19T17:00:00+11:00"},{"start":"2027-01-20T12:00:00+11:00","end":"2027-01-20T17:00:00+11:00"},{"start":"2027-01-20T17:30:00+11:00","end":"2027-01-20T20:30:00+11:00"},{"start":"2027-01-21T12:00:00+11:00","end":"2027-01-21T17:00:00+11:00"},{"start":"2027-01-22T12:00:00+11:00","end":"2027-01-22T17:00:00+11:00"},{"start":"2027-01-23T12:00:00+11:00","end":"2027-01-23T17:00:00+11:00"},{"start":"2027-01-25T10:00:00+11:00","end":"2027-01-25T12:00:00+11:00"},{"start":"2027-01-26T12:00:00+11:00","end":"2027-01-26T17:00:00+11:00"},{"start":"2027-01-27T12:00:00+11:00","end":"2027-01-27T17:00:00+11:00"},{"start":"2027-01-28T12:00:00+11:00","end":"2027-01-28T17:00:00+11:00"},{"start":"2027-01-29T12:00:00+11:00","end":"2027-01-29T17:00:00+11:00"},{"start":"2027-01-30T12:00:00+11:00","end":"2027-01-30T17:00:00+11:00"},{"start":"2027-02-01T10:00:00+11:00","end":"2027-02-01T12:00:00+11:00"},{"start":"2027-02-02T12:00:00+11:00","end":"2027-02-02T17:00:00+11:00"},{"start":"2027-02-03T12:00:00+11:00","end":"2027-02-03T17:00:00+11:00"},{"start":"2027-02-04T12:00:00+11:00","end":"2027-02-04T17:00:00+11:00"},{"start":"2027-02-05T12:00:00+11:00","end":"2027-02-05T17:00:00+11:00"},{"start":"2027-02-06T12:00:00+11:00","end":"2027-02-06T17:00:00+11:00"},{"start":"2027-02-08T10:00:00+11:00","end":"2027-02-08T12:00:00+11:00"},{"start":"2027-02-09T12:00:00+11:00","end":"2027-02-09T17:00:00+11:00"},{"start":"2027-02-10T12:00:00+11:00","end":"2027-02-10T17:00:00+11:00"},{"start":"2027-02-11T12:00:00+11:00","end":"2027-02-11T17:00:00+11:00"},{"start":"2027-02-12T12:00:00+11:00","end":"2027-02-12T17:00:00+11:00"},{"start":"2027-02-13T12:00:00+11:00","end":"2027-02-13T17:00:00+11:00"},{"start":"2027-02-15T10:00:00+11:00","end":"2027-02-15T12:00:00+11:00"},{"start":"2027-02-16T12:00:00+11:00","end":"2027-02-16T17:00:00+11:00"},{"start":"2027-02-17T12:00:00+11:00","end":"2027-02-17T17:00:00+11:00"},{"start":"2027-02-18T12:00:00+11:00","end":"2027-02-18T17:00:00+11:00"},{"start":"2027-02-18T19:00:00+11:00","end":"2027-02-18T21:00:00+11:00"},{"start":"2027-02-19T12:00:00+11:00","end":"2027-02-19T17:00:00+11:00"},{"start":"2027-02-19T18:00:00+11:00","end":"2027-02-19T21:00:00+11:00"},{"start":"2027-02-20T12:00:00+11:00","end":"2027-02-20T17:00:00+11:00"},{"start":"2027-02-20T17:00:00+11:00","end":"2027-02-20T20:00:00+11:00"},{"start":"2027-02-20T20:00:00+11:00","end":"2027-02-20T23:00:00+11:00"},{"start":"2027-02-21T17:00:00+11:00","end":"2027-02-21T20:00:00+11:00"},{"start":"2027-02-21T20:00:00+11:00","end":"2027-02-21T23:00:00+11:00"},{"start":"2027-02-22T10:00:00+11:00","end":"2027-02-22T13:00:00+11:00"},{"start":"2027-02-22T10:00:00+11:00","end":"2027-02-22T12:00:00+11:00"},{"start":"2027-02-23T12:00:00+11:00","end":"2027-02-23T17:00:00+11:00"},{"start":"2027-02-24T12:00:00+11:00","end":"2027-02-24T17:00:00+11:00"},{"start":"2027-02-25T12:00:00+11:00","end":"2027-02-25T17:00:00+11:00"},{"start":"2027-02-26T12:00:00+11:00","end":"2027-02-26T17:00:00+11:00"},{"start":"2027-02-27T12:00:00+11:00","end":"2027-02-27T17:00:00+11:00"},{"start":"2027-03-01T10:00:00+11:00","end":"2027-03-01T12:00:00+11:00"},{"start":"2027-03-02T12:00:00+11:00","end":"2027-03-02T17:00:00+11:00"},{"start":"2027-03-03T12:00:00+11:00","end":"2027-03-03T17:00:00+11:00"},{"start":"2027-03-04T12:00:00+11:00","end":"2027-03-04T17:00:00+11:00"},{"start":"2027-03-05T12:00:00+11:00","end":"2027-03-05T17:00:00+11:00"},{"start":"2027-03-06T12:00:00+11:00","end":"2027-03-06T17:00:00+11:00"},{"start":"2027-03-08T10:00:00+11:00","end":"2027-03-08T12:00:00+11:00"},{"start":"2027-03-09T12:00:00+11:00","end":"2027-03-09T17:00:00+11:00"},{"start":"2027-03-10T12:00:00+11:00","end":"2027-03-10T17:00:00+11:00"},{"start":"2027-03-10T20:00:00+11:00","end":"2027-03-10T21:00:00+11:00"},{"start":"2027-03-11T12:00:00+11:00","end":"2027-03-11T17:00:00+11:00"},{"start":"2027-03-11T20:00:00+11:00","end":"2027-03-11T21:00:00+11:00"},{"start":"2027-03-12T12:00:00+11:00","end":"2027-03-12T17:00:00+11:00"},{"start":"2027-03-13T12:00:00+11:00","end":"2027-03-13T17:00:00+11:00"},{"start":"2027-03-15T10:00:00+11:00","end":"2027-03-15T12:00:00+11:00"},{"start":"2027-03-16T12:00:00+11:00","end":"2027-03-16T17:00:00+11:00"},{"start":"2027-03-17T12:00:00+11:00","end":"2027-03-17T17:00:00+11:00"},{"start":"2027-03-18T12:00:00+11:00","end":"2027-03-18T17:00:00+11:00"},{"start":"2027-03-19T12:00:00+11:00","end":"2027-03-19T17:00:00+11:00"},{"start":"2027-03-20T12:00:00+11:00","end":"2027-03-20T17:00:00+11:00"},{"start":"2027-03-22T10:00:00+11:00","end":"2027-03-22T12:00:00+11:00"},{"start":"2027-03-23T12:00:00+11:00","end":"2027-03-23T17:00:00+11:00"},{"start":"2027-03-24T12:00:00+11:00","end":"2027-03-24T17:00:00+11:00"},{"start":"2027-03-25T12:00:00+11:00","end":"2027-03-25T17:00:00+11:00"},{"start":"2027-03-26T12:00:00+11:00","end":"2027-03-26T17:00:00+11:00"},{"start":"2027-03-27T12:00:00+11:00","end":"2027-03-27T17:00:00+11:00"},{"start":"2027-03-29T10:00:00+11:00","end":"2027-03-29T12:00:00+11:00"},{"start":"2027-03-30T12:00:00+11:00","end":"2027-03-30T17:00:00+11:00"},{"start":"2027-03-31T12:00:00+11:00","end":"2027-03-31T17:00:00+11:00"},{"start":"2027-04-01T12:00:00+11:00","end":"2027-04-01T17:00:00+11:00"},{"start":"2027-04-02T12:00:00+11:00","end":"2027-04-02T17:00:00+11:00"},{"start":"2027-04-03T12:00:00+11:00","end":"2027-04-03T17:00:00+11:00"},{"start":"2027-04-05T10:00:00+10:00","end":"2027-04-05T12:00:00+10:00"},{"start":"2027-04-06T12:00:00+10:00","end":"2027-04-06T17:00:00+10:00"},{"start":"2027-04-07T12:00:00+10:00","end":"2027-04-07T17:00:00+10:00"},{"start":"2027-04-08T12:00:00+10:00","end":"2027-04-08T17:00:00+10:00"},{"start":"2027-04-09T12:00:00+10:00","end":"2027-04-09T17:00:00+10:00"},{"start":"2027-04-10T12:00:00+10:00","end":"2027-04-10T17:00:00+10:00"},{"start":"2027-04-12T10:00:00+10:00","end":"2027-04-12T12:00:00+10:00"},{"start":"2027-04-13T12:00:00+10:00","end":"2027-04-13T17:00:00+10:00"},{"start":"2027-04-14T12:00:00+10:00","end":"2027-04-14T17:00:00+10:00"},{"start":"2027-04-15T12:00:00+10:00","end":"2027-04-15T17:00:00+10:00"},{"start":"2027-04-15T19:00:00+10:00","end":"2027-04-15T21:00:00+10:00"},{"start":"2027-04-16T12:00:00+10:00","end":"2027-04-16T17:00:00+10:00"},{"start":"2027-04-17T12:00:00+10:00","end":"2027-04-17T17:00:00+10:00"},{"start":"2027-04-19T10:00:00+10:00","end":"2027-04-19T12:00:00+10:00"},{"start":"2027-04-20T12:00:00+10:00","end":"2027-04-20T17:00:00+10:00"},{"start":"2027-04-21T12:00:00+10:00","end":"2027-04-21T17:00:00+10:00"},{"start":"2027-04-22T12:00:00+10:00","end":"2027-04-22T17:00:00+10:00"},{"start":"2027-04-23T12:00:00+10:00","end":"2027-04-23T17:00:00+10:00"},{"start":"2027-04-24T12:00:00+10:00","end":"2027-04-24T17:00:00+10:00"},{"start":"2027-04-26T10:00:00+10:00","end":"2027-04-26T12:00:00+10:00"},{"start":"2027-04-27T12:00:00+10:00","end":"2027-04-27T17:00:00+10:00"},{"start":"2027-04-28T12:00:00+10:00","end":"2027-04-28T17:00:00+10:00"},{"start":"2027-04-29T12:00:00+10:00","end":"2027-04-29T17:00:00+10:00"},{"start":"2027-04-30T12:00:00+10:00","end":"2027-04-30T17:00:00+10:00"},{"start":"2027-05-01T12:00:00+10:00","end":"2027-05-01T17:00:00+10:00"},{"start":"2027-05-03T10:00:00+10:00","end":"2027-05-03T12:00:00+10:00"},{"start":"2027-05-04T12:00:00+10:00","end":"2027-05-04T17:00:00+10:00"},{"start":"2027-05-05T12:00:00+10:00","end":"2027-05-05T17:00:00+10:00"},{"start":"2027-05-06T12:00:00+10:00","end":"2027-05-06T17:00:00+10:00"},{"start":"2027-05-07T12:00:00+10:00","end":"2027-05-07T17:00:00+10:00"},{"start":"2027-05-08T12:00:00+10:00","end":"2027-05-08T17:00:00+10:00"},{"start":"2027-05-10T10:00:00+10:00","end":"2027-05-10T12:00:00+10:00"},{"start":"2027-05-11T12:00:00+10:00","end":"2027-05-11T17:00:00+10:00"},{"start":"2027-05-12T12:00:00+10:00","end":"2027-05-12T17:00:00+10:00"},{"start":"2027-05-13T12:00:00+10:00","end":"2027-05-13T17:00:00+10:00"},{"start":"2027-05-14T12:00:00+10:00","end":"2027-05-14T17:00:00+10:00"},{"start":"2027-05-15T12:00:00+10:00","end":"2027-05-15T17:00:00+10:00"},{"start":"2027-05-17T10:00:00+10:00","end":"2027-05-17T12:00:00+10:00"},{"start":"2027-05-18T12:00:00+10:00","end":"2027-05-18T17:00:00+10:00"},{"start":"2027-05-19T12:00:00+10:00","end":"2027-05-19T17:00:00+10:00"},{"start":"2027-05-20T12:00:00+10:00","end":"2027-05-20T17:00:00+10:00"},{"start":"2027-05-21T12:00:00+10:00","end":"2027-05-21T17:00:00+10:00"},{"start":"2027-05-22T12:00:00+10:00","end":"2027-05-22T17:00:00+10:00"},{"start":"2027-05-24T10:00:00+10:00","end":"2027-05-24T12:00:00+10:00"},{"start":"2027-05-25T12:00:00+10:00","end":"2027-05-25T17:00:00+10:00"},{"start":"2027-05-26T12:00:00+10:00","end":"2027-05-26T17:00:00+10:00"},{"start":"2027-05-27T12:00:00+10:00","end":"2027-05-27T17:00:00+10:00"},{"start":"2027-05-28T12:00:00+10:00","end":"2027-05-28T17:00:00+10:00"},{"start":"2027-05-29T12:00:00+10:00","end":"2027-05-29T17:00:00+10:00"},{"start":"2027-05-31T10:00:00+10:00","end":"2027-05-31T12:00:00+10:00"},{"start":"2027-06-01T12:00:00+10:00","end":"2027-06-01T17:00:00+10:00"},{"start":"2027-06-02T12:00:00+10:00","end":"2027-06-02T17:00:00+10:00"},{"start":"2027-06-03T12:00:00+10:00","end":"2027-06-03T17:00:00+10:00"},{"start":"2027-06-04T12:00:00+10:00","end":"2027-06-04T17:00:00+10:00"},{"start":"2027-06-05T12:00:00+10:00","end":"2027-06-05T17:00:00+10:00"},{"start":"2027-06-06T07:00:00+10:00","end":"2027-06-07T00:00:00+10:00"},{"start":"2027-06-07T10:00:00+10:00","end":"2027-06-07T12:00:00+10:00"},{"start":"2027-06-08T12:00:00+10:00","end":"2027-06-08T17:00:00+10:00"},{"start":"2027-06-09T12:00:00+10:00","end":"2027-06-09T17:00:00+10:00"},{"start":"2027-06-10T12:00:00+10:00","end":"2027-06-10T17:00:00+10:00"},{"start":"2027-06-10T19:00:00+10:00","end":"2027-06-10T21:00:00+10:00"},{"start":"2027-06-11T12:00:00+10:00","end":"2027-06-11T17:00:00+10:00"},{"start":"2027-06-12T12:00:00+10:00","end":"2027-06-12T17:00:00+10:00"},{"start":"2027-06-14T10:00:00+10:00","end":"2027-06-14T12:00:00+10:00"},{"start":"2027-06-15T12:00:00+10:00","end":"2027-06-15T17:00:00+10:00"},{"start":"2027-06-16T12:00:00+10:00","end":"2027-06-16T17:00:00+10:00"},{"start":"2027-06-17T12:00:00+10:00","end":"2027-06-17T17:00:00+10:00"},{"start":"2027-06-18T12:00:00+10:00","end":"2027-06-18T17:00:00+10:00"},{"start":"2027-06-19T12:00:00+10:00","end":"2027-06-19T17:00:00+10:00"},{"start":"2027-06-21T10:00:00+10:00","end":"2027-06-21T12:00:00+10:00"},{"start":"2027-06-22T12:00:00+10:00","end":"2027-06-22T17:00:00+10:00"},{"start":"2027-06-23T12:00:00+10:00","end":"2027-06-23T17:00:00+10:00"},{"start":"2027-06-24T12:00:00+10:00","end":"2027-06-24T17:00:00+10:00"},{"start":"2027-06-25T12:00:00+10:00","end":"2027-06-25T17:00:00+10:00"},{"start":"2027-06-26T12:00:00+10:00","end":"2027-06-26T17:00:00+10:00"},{"start":"2027-06-28T10:00:00+10:00","end":"2027-06-28T12:00:00+10:00"},{"start":"2027-06-29T12:00:00+10:00","end":"2027-06-29T17:00:00+10:00"},{"start":"2027-06-30T12:00:00+10:00","end":"2027-06-30T17:00:00+10:00"},{"start":"2027-07-01T12:00:00+10:00","end":"2027-07-01T17:00:00+10:00"},{"start":"2027-07-02T12:00:00+10:00","end":"2027-07-02T17:00:00+10:00"},{"start":"2027-07-03T12:00:00+10:00","end":"2027-07-03T17:00:00+10:00"},{"start":"2027-07-05T10:00:00+10:00","end":"2027-07-05T12:00:00+10:00"},{"start":"2027-07-06T12:00:00+10:00","end":"2027-07-06T17:00:00+10:00"},{"start":"2027-07-07T12:00:00+10:00","end":"2027-07-07T17:00:00+10:00"},{"start":"2027-07-08T12:00:00+10:00","end":"2027-07-08T17:00:00+10:00"},{"start":"2027-07-09T12:00:00+10:00","end":"2027-07-09T17:00:00+10:00"},{"start":"2027-07-10T12:00:00+10:00","end":"2027-07-10T17:00:00+10:00"},{"start":"2027-07-12T10:00:00+10:00","end":"2027-07-12T12:00:00+10:00"},{"start":"2027-07-13T12:00:00+10:00","end":"2027-07-13T17:00:00+10:00"},{"start":"2027-07-14T12:00:00+10:00","end":"2027-07-14T17:00:00+10:00"},{"start":"2027-07-15T12:00:00+10:00","end":"2027-07-15T17:00:00+10:00"},{"start":"2027-07-16T12:00:00+10:00","end":"2027-07-16T17:00:00+10:00"},{"start":"2027-07-17T12:00:00+10:00","end":"2027-07-17T17:00:00+10:00"},{"start":"2027-07-19T10:00:00+10:00","end":"2027-07-19T12:00:00+10:00"},{"start":"2027-07-20T12:00:00+10:00","end":"2027-07-20T17:00:00+10:00"},{"start":"2027-07-21T12:00:00+10:00","end":"2027-07-21T17:00:00+10:00"},{"start":"2027-07-22T12:00:00+10:00","end":"2027-07-22T17:00:00+10:00"},{"start":"2027-07-23T12:00:00+10:00","end":"2027-07-23T17:00:00+10:00"},{"start":"2027-07-24T12:00:00+10:00","end":"2027-07-24T17:00:00+10:00"},{"start":"2027-07-26T10:00:00+10:00","end":"2027-07-26T12:00:00+10:00"},{"start":"2027-07-27T12:00:00+10:00","end":"2027-07-27T17:00:00+10:00"},{"start":"2027-07-28T12:00:00+10:00","end":"2027-07-28T17:00:00+10:00"},{"start":"2027-07-29T12:00:00+10:00","end":"2027-07-29T17:00:00+10:00"},{"start":"2027-07-30T12:00:00+10:00","end":"2027-07-30T17:00:00+10:00"},{"start":"2027-07-31T12:00:00+10:00","end":"2027-07-31T17:00:00+10:00"},{"start":"2027-08-02T10:00:00+10:00","end":"2027-08-02T12:00:00+10:00"},{"start":"2027-08-03T12:00:00+10:00","end":"2027-08-03T17:00:00+10:00"},{"start":"2027-08-04T12:00:00+10:00","end":"2027-08-04T17:00:00+10:00"},{"start":"2027-08-05T12:00:00+10:00","end":"2027-08-05T17:00:00+10:00"},{"start":"2027-08-06T12:00:00+10:00","end":"2027-08-06T17:00:00+10:00"},{"start":"2027-08-07T12:00:00+10:00","end":"2027-08-07T17:00:00+10:00"},{"start":"2027-08-09T10:00:00+10:00","end":"2027-08-09T12:00:00+10:00"},{"start":"2027-08-10T12:00:00+10:00","end":"2027-08-10T17:00:00+10:00"},{"start":"2027-08-11T12:00:00+10:00","end":"2027-08-11T17:00:00+10:00"},{"start":"2027-08-12T12:00:00+10:00","end":"2027-08-12T17:00:00+10:00"},{"start":"2027-08-13T12:00:00+10:00","end":"2027-08-13T17:00:00+10:00"},{"start":"2027-08-14T12:00:00+10:00","end":"2027-08-14T17:00:00+10:00"},{"start":"2027-08-16T10:00:00+10:00","end":"2027-08-16T12:00:00+10:00"},{"start":"2027-08-17T12:00:00+10:00","end":"2027-08-17T17:00:00+10:00"},{"start":"2027-08-18T12:00:00+10:00","end":"2027-08-18T17:00:00+10:00"},{"start":"2027-08-19T12:00:00+10:00","end":"2027-08-19T17:00:00+10:00"},{"start":"2027-08-20T12:00:00+10:00","end":"2027-08-20T17:00:00+10:00"},{"start":"2027-08-21T12:00:00+10:00","end":"2027-08-21T17:00:00+10:00"},{"start":"2027-08-23T10:00:00+10:00","end":"2027-08-23T12:00:00+10:00"},{"start":"2027-08-24T12:00:00+10:00","end":"2027-08-24T17:00:00+10:00"},{"start":"2027-08-25T12:00:00+10:00","end":"2027-08-25T17:00:00+10:00"},{"start":"2027-08-26T12:00:00+10:00","end":"2027-08-26T17:00:00+10:00"},{"start":"2027-08-27T12:00:00+10:00","end":"2027-08-27T17:00:00+10:00"},{"start":"2027-08-28T12:00:00+10:00","end":"2027-08-28T17:00:00+10:00"},{"start":"2027-08-30T10:00:00+10:00","end":"2027-08-30T12:00:00+10:00"},{"start":"2027-08-31T12:00:00+10:00","end":"2027-08-31T17:00:00+10:00"},{"start":"2027-09-01T12:00:00+10:00","end":"2027-09-01T17:00:00+10:00"},{"start":"2027-09-02T12:00:00+10:00","end":"2027-09-02T17:00:00+10:00"},{"start":"2027-09-03T12:00:00+10:00","end":"2027-09-03T17:00:00+10:00"},{"start":"2027-09-04T12:00:00+10:00","end":"2027-09-04T17:00:00+10:00"},{"start":"2027-09-06T10:00:00+10:00","end":"2027-09-06T12:00:00+10:00"},{"start":"2027-09-07T12:00:00+10:00","end":"2027-09-07T17:00:00+10:00"},{"start":"2027-09-08T12:00:00+10:00","end":"2027-09-08T17:00:00+10:00"},{"start":"2027-09-09T12:00:00+10:00","end":"2027-09-09T17:00:00+10:00"},{"start":"2027-09-10T12:00:00+10:00","end":"2027-09-10T17:00:00+10:00"},{"start":"2027-09-11T12:00:00+10:00","end":"2027-09-11T17:00:00+10:00"},{"start":"2027-09-13T10:00:00+10:00","end":"2027-09-13T12:00:00+10:00"},{"start":"2027-09-14T12:00:00+10:00","end":"2027-09-14T17:00:00+10:00"},{"start":"2027-09-15T12:00:00+10:00","end":"2027-09-15T17:00:00+10:00"},{"start":"2027-09-16T12:00:00+10:00","end":"2027-09-16T17:00:00+10:00"},{"start":"2027-09-17T12:00:00+10:00","end":"2027-09-17T17:00:00+10:00"},{"start":"2027-09-18T12:00:00+10:00","end":"2027-09-18T17:00:00+10:00"},{"start":"2027-09-20T10:00:00+10:00","end":"2027-09-20T12:00:00+10:00"},{"start":"2027-09-21T12:00:00+10:00","end":"2027-09-21T17:00:00+10:00"},{"start":"2027-09-22T12:00:00+10:00","end":"2027-09-22T17:00:00+10:00"},{"start":"2027-09-23T12:00:00+10:00","end":"2027-09-23T17:00:00+10:00"},{"start":"2027-09-24T12:00:00+10:00","end":"2027-09-24T17:00:00+10:00"},{"start":"2027-09-25T12:00:00+10:00","end":"2027-09-25T17:00:00+10:00"},{"start":"2027-09-27T10:00:00+10:00","end":"2027-09-27T12:00:00+10:00"},{"start":"2027-09-28T12:00:00+10:00","end":"2027-09-28T17:00:00+10:00"},{"start":"2027-09-29T12:00:00+10:00","end":"2027-09-29T17:00:00+10:00"},{"start":"2027-09-30T12:00:00+10:00","end":"2027-09-30T17:00:00+10:00"},{"start":"2027-10-01T12:00:00+10:00","end":"2027-10-01T17:00:00+10:00"},{"start":"2027-10-02T12:00:00+10:00","end":"2027-10-02T17:00:00+10:00"},{"start":"2027-10-04T10:00:00+11:00","end":"2027-10-04T12:00:00+11:00"},{"start":"2027-10-05T12:00:00+11:00","end":"2027-10-05T17:00:00+11:00"},{"start":"2027-10-06T12:00:00+11:00","end":"2027-10-06T17:00:00+11:00"},{"start":"2027-10-07T12:00:00+11:00","end":"2027-10-07T17:00:00+11:00"},{"start":"2027-10-08T12:00:00+11:00","end":"2027-10-08T17:00:00+11:00"},{"start":"2027-10-09T12:00:00+11:00","end":"2027-10-09T17:00:00+11:00"},{"start":"2027-10-11T10:00:00+11:00","end":"2027-10-11T12:00:00+11:00"},{"start":"2027-10-12T12:00:00+11:00","end":"2027-10-12T17:00:00+11:00"},{"start":"2027-10-13T12:00:00+11:00","end":"2027-10-13T17:00:00+11:00"},{"start":"2027-10-14T12:00:00+11:00","end":"2027-10-14T17:00:00+11:00"},{"start":"2027-10-15T12:00:00+11:00","end":"2027-10-15T17:00:00+11:00"},{"start":"2027-10-16T12:00:00+11:00","end":"2027-10-16T17:00:00+11:00"},{"start":"2027-10-18T10:00:00+11:00","end":"2027-10-18T12:00:00+11:00"},{"start":"2027-10-19T12:00:00+11:00","end":"2027-10-19T17:00:00+11:00"},{"start":"2027-10-20T12:00:00+11:00","end":"2027-10-20T17:00:00+11:00"},{"start":"2027-10-21T12:00:00+11:00","end":"2027-10-21T17:00:00+11:00"},{"start":"2027-10-22T12:00:00+11:00","end":"2027-10-22T17:00:00+11:00"},{"start":"2027-10-23T12:00:00+11:00","end":"2027-10-23T17:00:00+11:00"},{"start":"2027-10-25T10:00:00+11:00","end":"2027-10-25T12:00:00+11:00"},{"start":"2027-10-26T12:00:00+11:00","end":"2027-10-26T17:00:00+11:00"},{"start":"2027-10-27T12:00:00+11:00","end":"2027-10-27T17:00:00+11:00"},{"start":"2027-10-28T12:00:00+11:00","end":"2027-10-28T17:00:00+11:00"},{"start":"2027-10-29T12:00:00+11:00","end":"2027-10-29T17:00:00+11:00"},{"start":"2027-10-30T12:00:00+11:00","end":"2027-10-30T17:00:00+11:00"},{"start":"2027-11-01T10:00:00+11:00","end":"2027-11-01T12:00:00+11:00"},{"start":"2027-11-02T12:00:00+11:00","end":"2027-11-02T17:00:00+11:00"},{"start":"2027-11-03T12:00:00+11:00","end":"2027-11-03T17:00:00+11:00"},{"start":"2027-11-04T12:00:00+11:00","end":"2027-11-04T17:00:00+11:00"},{"start":"2027-11-05T12:00:00+11:00","end":"2027-11-05T17:00:00+11:00"},{"start":"2027-11-06T12:00:00+11:00","end":"2027-11-06T17:00:00+11:00"},{"start":"2027-11-08T10:00:00+11:00","end":"2027-11-08T12:00:00+11:00"},{"start":"2027-11-09T12:00:00+11:00","end":"2027-11-09T17:00:00+11:00"},{"start":"2027-11-10T12:00:00+11:00","end":"2027-11-10T17:00:00+11:00"},{"start":"2027-11-11T12:00:00+11:00","end":"2027-11-11T17:00:00+11:00"},{"start":"2027-11-12T12:00:00+11:00","end":"2027-11-12T17:00:00+11:00"},{"start":"2027-11-13T12:00:00+11:00","end":"2027-11-13T17:00:00+11:00"},{"start":"2027-11-15T10:00:00+11:00","end":"2027-11-15T12:00:00+11:00"},{"start":"2027-11-16T12:00:00+11:00","end":"2027-11-16T17:00:00+11:00"},{"start":"2027-11-17T12:00:00+11:00","end":"2027-11-17T17:00:00+11:00"},{"start":"2027-11-18T12:00:00+11:00","end":"2027-11-18T17:00:00+11:00"},{"start":"2027-11-19T12:00:00+11:00","end":"2027-11-19T17:00:00+11:00"},{"start":"2027-11-20T12:00:00+11:00","end":"2027-11-20T17:00:00+11:00"},{"start":"2027-11-22T10:00:00+11:00","end":"2027-11-22T12:00:00+11:00"},{"start":"2027-11-23T12:00:00+11:00","end":"2027-11-23T17:00:00+11:00"},{"start":"2027-11-24T12:00:00+11:00","end":"2027-11-24T17:00:00+11:00"},{"start":"2027-11-25T12:00:00+11:00","end":"2027-11-25T17:00:00+11:00"},{"start":"2027-11-26T12:00:00+11:00","end":"2027-11-26T17:00:00+11:00"},{"start":"2027-11-27T12:00:00+11:00","end":"2027-11-27T17:00:00+11:00"},{"start":"2027-11-29T10:00:00+11:00","end":"2027-11-29T12:00:00+11:00"},{"start":"2027-11-30T12:00:00+11:00","end":"2027-11-30T17:00:00+11:00"},{"start":"2027-12-01T12:00:00+11:00","end":"2027-12-01T17:00:00+11:00"},{"start":"2027-12-02T12:00:00+11:00","end":"2027-12-02T17:00:00+11:00"},{"start":"2027-12-03T12:00:00+11:00","end":"2027-12-03T17:00:00+11:00"},{"start":"2027-12-04T12:00:00+11:00","end":"2027-12-04T17:00:00+11:00"},{"start":"2027-12-06T10:00:00+11:00","end":"2027-12-06T12:00:00+11:00"},{"start":"2027-12-07T12:00:00+11:00","end":"2027-12-07T17:00:00+11:00"},{"start":"2027-12-08T12:00:00+11:00","end":"2027-12-08T17:00:00+11:00"},{"start":"2027-12-09T12:00:00+11:00","end":"2027-12-09T17:00:00+11:00"}];
-
-      // Busy intervals expanded by the 1-hour buffer on both sides.
-      var BUSY = BUSY_BLOCKS.map(function (b) {
-        return { start: Date.parse(b.start) - BUFFER_MS, end: Date.parse(b.end) + BUFFER_MS };
-      });
-
-      /* ---- Australia/Sydney date helpers (same model as the diary) ---- */
-      var dateFmt = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Australia/Sydney", year: "numeric", month: "2-digit", day: "2-digit"
-      });
-      function sydneyToday() { return dateFmt.format(new Date()); }
-
-      var offsetFmt = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Australia/Sydney", year: "numeric", month: "2-digit", day: "2-digit",
-        hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
-      });
-      function sydneyOffsetMs(instant) {
-        var parts = offsetFmt.formatToParts(instant);
-        var get = function (t) {
-          for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return Number(parts[i].value);
-          return 0;
-        };
-        var asUtc = Date.UTC(get("year"), get("month") - 1, get("day"), get("hour"), get("minute"), get("second"));
-        return asUtc - Math.floor(instant.getTime() / 1000) * 1000;
-      }
-      /** Epoch ms for a wall-clock time (minutes after midnight) on a Sydney date. */
-      function sydneyInstant(dateStr, minutesAfterMidnight) {
-        var p = dateStr.split("-").map(Number);
-        var wallAsUtc = Date.UTC(p[0], p[1] - 1, p[2]) + minutesAfterMidnight * 60000;
-        var instant = wallAsUtc - sydneyOffsetMs(new Date(wallAsUtc));
-        instant = wallAsUtc - sydneyOffsetMs(new Date(instant));
-        return instant;
-      }
-
-      function addDays(dateStr, days) {
-        var d = new Date(dateStr + "T00:00:00Z");
-        d.setUTCDate(d.getUTCDate() + days);
-        return d.toISOString().slice(0, 10);
-      }
-      function weekdayShort(dateStr) {
-        return new Intl.DateTimeFormat("en-AU", { timeZone: "UTC", weekday: "short" })
-          .format(new Date(dateStr + "T00:00:00Z"));
-      }
-      function dayNumber(dateStr) { return String(Number(dateStr.slice(8, 10))); }
-      function longDate(dateStr) {
-        return new Intl.DateTimeFormat("en-AU", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" })
-          .format(new Date(dateStr + "T00:00:00Z"));
-      }
-      function hhmm(minutes) {
-        var h = Math.floor(minutes / 60), m = minutes % 60;
-        return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
-      }
-      function slotLabel(minutes) {
-        var h24 = Math.floor(minutes / 60) % 24, m = minutes % 60;
-        var suffix = h24 < 12 ? "am" : "pm";
-        var h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-        return h12 + ":" + (m < 10 ? "0" : "") + m + " " + suffix;
-      }
-      function overlaps(aStart, aEnd, bStart, bEnd) { return aStart < bEnd && bStart < aEnd; }
-
-      /** Free start times for a course on a date, per the diary rules. */
-      function freeSlots(courseId, dateStr) {
-        if (dateStr < minDate) return [];
-        var course = COURSES[courseId];
-        var slots = [];
-        for (var startMin = OPEN_MINUTES; startMin + course.minutes <= CLOSE_MINUTES; startMin += GRID_MINUTES) {
-          var start = sydneyInstant(dateStr, startMin);
-          var end = sydneyInstant(dateStr, startMin + course.minutes);
-          var blocked = false;
-          for (var i = 0; i < BUSY.length; i++) {
-            if (overlaps(start, end, BUSY[i].start, BUSY[i].end)) { blocked = true; break; }
-          }
-          if (!blocked) slots.push({ startMin: startMin, endMin: startMin + course.minutes, label: slotLabel(startMin) });
-        }
-        return slots;
-      }
-
-      /* ---- State + rendering ---- */
-      var today = sydneyToday();
-      // Bookings open from three days after the day the page is viewed.
-      var MIN_LEAD_DAYS = 3;
-      var minDate = addDays(today, MIN_LEAD_DAYS);
-      var state = {
-        courseId: null,
-        weekOffset: 0,
-        date: null,
-        slot: null,
-        sending: false
-      };
-      var maxWeekOffset = Math.floor((WINDOW_DAYS - 1 - MIN_LEAD_DAYS) / 7);
-
+      var state = { courseId: null, sending: false };
       var courseOptionsEl = document.getElementById("course-options");
-      var dateGridEl = document.getElementById("date-grid");
-      var dateCaptionEl = document.getElementById("date-caption");
-      var slotNoteEl = document.getElementById("slot-note");
-      var slotAreaEl = document.getElementById("slot-area");
-      var weekPrevBtn = document.getElementById("week-prev");
-      var weekNextBtn = document.getElementById("week-next");
       var formEl = document.getElementById("details-form");
       var formErrorEl = document.getElementById("form-error");
       var submitBtn = document.getElementById("submit-btn");
 
-      /* After a step's choice is made, move on to the next numbered step. */
       function advanceTo(el) {
         if (!el) return;
         window.setTimeout(function () {
@@ -568,107 +450,14 @@
           btn.querySelector(".desc").textContent = c.duration + " · " + c.blurb;
           btn.addEventListener("click", function () {
             state.courseId = id;
-            state.slot = null;
-            renderCourses(); renderSlots();
-            advanceTo(document.getElementById("step-date"));
+            renderCourses();
+            formEl.classList.remove("hidden");
+            advanceTo(formEl);
           });
           courseOptionsEl.appendChild(btn);
         });
       }
 
-      function renderDates() {
-        var start = addDays(minDate, state.weekOffset * 7);
-        var dates = [];
-        for (var i = 0; i < 7; i++) {
-          var d = addDays(start, i);
-          if (d <= addDays(today, WINDOW_DAYS - 1)) dates.push(d);
-        }
-        dateGridEl.innerHTML = "";
-        dates.forEach(function (d) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "date-cell" + (d === state.date ? " selected" : "");
-          btn.setAttribute("aria-pressed", d === state.date ? "true" : "false");
-          btn.setAttribute("aria-label", longDate(d));
-          var dow = document.createElement("span"); dow.className = "dow"; dow.textContent = weekdayShort(d);
-          var dnum = document.createElement("span"); dnum.className = "dnum"; dnum.textContent = dayNumber(d);
-          btn.appendChild(dow); btn.appendChild(dnum);
-          btn.addEventListener("click", function () {
-            state.date = d;
-            state.slot = null;
-            renderDates(); renderSlots();
-            advanceTo(document.getElementById("step-time"));
-          });
-          dateGridEl.appendChild(btn);
-        });
-        dateCaptionEl.textContent = state.date ? longDate(state.date) : "";
-        weekPrevBtn.disabled = state.weekOffset === 0;
-        weekNextBtn.disabled = state.weekOffset >= maxWeekOffset;
-      }
-
-      function renderSlots() {
-        slotAreaEl.innerHTML = "";
-
-        if (!state.courseId || !state.date) {
-          slotNoteEl.textContent = "";
-          var hint = document.createElement("p");
-          hint.className = "empty-box";
-          hint.textContent = !state.courseId
-            ? "Choose a session in step 1 first — once you've picked a session and a date, the free start times will appear here."
-            : "Choose a date in step 2 — the free start times for that day will appear here.";
-          slotAreaEl.appendChild(hint);
-          return;
-        }
-
-        var course = COURSES[state.courseId];
-        slotNoteEl.textContent = course.label + " · " + course.duration +
-          ". Only times with the full session free — plus an hour clear on each side — are shown.";
-
-        var slots = freeSlots(state.courseId, state.date);
-        if (slots.length === 0) {
-          var none = document.createElement("p");
-          none.className = "empty-box";
-          none.textContent = "No start times are free on this day for this session. Please try another day.";
-          slotAreaEl.appendChild(none);
-          return;
-        }
-
-        var grid = document.createElement("div");
-        grid.className = "slot-grid";
-        slots.forEach(function (s) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "slot-btn" + (state.slot && state.slot.startMin === s.startMin ? " selected" : "");
-          btn.setAttribute("aria-pressed", state.slot && state.slot.startMin === s.startMin ? "true" : "false");
-          btn.textContent = s.label;
-          btn.addEventListener("click", function () {
-            state.slot = s;
-            renderSlots();
-            advanceTo(formEl);
-          });
-          grid.appendChild(btn);
-        });
-        slotAreaEl.appendChild(grid);
-
-        if (state.slot) {
-          var summary = document.createElement("p");
-          summary.className = "slot-summary";
-          summary.textContent = longDate(state.date) + ", " + state.slot.label + " – " +
-            (state.slot.endMin >= 1440 ? "12:00 am" : slotLabel(state.slot.endMin)) + " Canberra time";
-          slotAreaEl.appendChild(summary);
-        }
-      }
-
-      weekPrevBtn.addEventListener("click", function () {
-        state.weekOffset = Math.max(0, state.weekOffset - 1);
-        renderDates();
-      });
-      weekNextBtn.addEventListener("click", function () {
-        state.weekOffset = Math.min(maxWeekOffset, state.weekOffset + 1);
-        renderDates();
-      });
-
-      /* ---- Submit ---- */
       function showError(msg) {
         formErrorEl.textContent = msg;
         formErrorEl.classList.remove("hidden");
@@ -689,30 +478,19 @@
         var note = document.getElementById("bk-note").value.trim();
 
         if (!state.courseId) { showError("Please choose a session first."); return; }
-        if (!state.date) { showError("Please choose a date first."); return; }
-        if (!state.slot) { showError("Please choose a start time first."); return; }
         if (!name) { showError("Please enter your name."); return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError("Please enter a valid email address."); return; }
-        if (phone.replace(/\D/g, "").length < 6) { showError("Please enter your phone number."); return; }
+        if (!note) { showError("Please tell me a little about your shoot — rough timing and what you're after is plenty."); return; }
 
         var course = COURSES[state.courseId];
-        var timeRange = state.slot.label + " – " + (state.slot.endMin >= 1440 ? "12:00 am" : slotLabel(state.slot.endMin)) + " Canberra time";
-        var fullDate = longDate(state.date) + " " + state.date.slice(0, 4);
-        var paymentDeadline = new Date(Date.now() + 48 * 60 * 60 * 1000);
-        var paymentDeadlineText = new Intl.DateTimeFormat("en-AU", {
-          timeZone: "Australia/Sydney", weekday: "long", day: "numeric", month: "long",
-          hour: "numeric", minute: "2-digit", hour12: true
-        }).format(paymentDeadline) + " Canberra time";
         var payload = {
           "_subject": "New booking request – Chumalens",
           "_replyto": email,
           "Session": course.label + " (" + course.duration + ", " + course.price + ")",
-          "Date": fullDate,
-          "Start time": timeRange,
           "Name": name,
           "Email": email,
-          "Phone": phone,
-          "Notes": note || "—"
+          "Phone": phone || "—",
+          "About the shoot": note
         };
 
         state.sending = true;
@@ -727,28 +505,30 @@
           if (!res.ok) throw new Error("send failed");
           var first = name.split(" ")[0];
           document.getElementById("success-text").textContent =
-            "Thanks, " + first + ". Your request for a " + course.label + " session on " +
-            longDate(state.date) + " at " + state.slot.label + " (Canberra time) has been sent. We'll be in touch by email shortly.";
+            "Thanks, " + first + ". Your enquiry about a " + course.label +
+            " session has been sent. I'll be in touch by email to talk through the details.";
           document.getElementById("success-email").textContent = email;
-          
           document.getElementById("flow").classList.add("hidden");
           document.getElementById("success-panel").classList.remove("hidden");
           document.getElementById("book-heading").scrollIntoView({ behavior: "smooth" });
         }).catch(function () {
-          showError("Sorry — your request couldn't be sent. Please try again, or email us directly at " + EMAIL + ".");
+          showError("Sorry — your enquiry couldn't be sent. Please try again, or email me directly at " + EMAIL + ".");
         }).then(function () {
           state.sending = false;
           submitBtn.disabled = false;
-          submitBtn.textContent = "Send booking request";
+          submitBtn.textContent = "Send enquiry";
         });
       });
 
       document.getElementById("again-btn").addEventListener("click", function () {
         document.getElementById("success-panel").classList.add("hidden");
         document.getElementById("flow").classList.remove("hidden");
-        state.slot = null;
+        state.courseId = null;
+        formEl.reset();
+        formEl.classList.add("hidden");
         clearError();
-        renderSlots();
+        renderCourses();
+        scrollToId("book");
       });
 
       /* ---- Navigation ---- */
@@ -762,8 +542,8 @@
       document.querySelectorAll("[data-book-course]").forEach(function (el) {
         el.addEventListener("click", function () {
           state.courseId = el.getAttribute("data-book-course");
-          state.slot = null;
-          renderCourses(); renderSlots();
+          renderCourses();
+          formEl.classList.remove("hidden");
           scrollToId("book");
         });
       });
@@ -773,8 +553,6 @@
       });
 
       renderCourses();
-      renderDates();
-      renderSlots();
     </script>
   </body>
 </html>
