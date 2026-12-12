@@ -192,6 +192,14 @@
       }
       .field textarea { padding: .75rem 1rem; min-height: auto; resize: vertical; }
       .field input:focus, .field textarea:focus { border-color: var(--text); }
+      .q-label { font-size: .875rem; font-weight: 500; display: block; }
+      .yn { margin-top: .5rem; display: flex; gap: .5rem; }
+      .yn-btn {
+        flex: 1; min-height: 2.75rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+        font-size: .9375rem; font-weight: 500; font-family: inherit; cursor: pointer;
+      }
+      .yn-btn.selected { border-color: var(--text); background: var(--text); color: #fff; }
+      .field input.yn-input { margin-top: .5rem; }
       .form-error { margin-top: 1rem; font-size: .875rem; font-weight: 500; color: #b42318; }
       .btn-submit {
         margin-top: 1.5rem; min-height: 3.25rem; width: 100%; border-radius: 999px; background: var(--text); color: #fff;
@@ -399,8 +407,24 @@
                 <input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx" />
               </div>
               <div class="field">
+                <span class="q-label" id="q-date-label">Have you decided on a date?</span>
+                <div class="yn" role="group" aria-labelledby="q-date-label">
+                  <button type="button" class="yn-btn" id="date-yes" aria-pressed="false">Yes</button>
+                  <button type="button" class="yn-btn" id="date-no" aria-pressed="false">Not yet</button>
+                </div>
+                <input id="bk-date" type="text" class="yn-input hidden" placeholder="e.g. Saturday 24 January, around 10am" />
+              </div>
+              <div class="field">
+                <span class="q-label" id="q-place-label">Have you decided on a location?</span>
+                <div class="yn" role="group" aria-labelledby="q-place-label">
+                  <button type="button" class="yn-btn" id="place-yes" aria-pressed="false">Yes</button>
+                  <button type="button" class="yn-btn" id="place-no" aria-pressed="false">Not yet</button>
+                </div>
+                <input id="bk-place" type="text" class="yn-input hidden" placeholder="e.g. Lake Burley Griffin, near the National Museum" />
+              </div>
+              <div class="field">
                 <label for="bk-note">About your shoot</label>
-                <textarea id="bk-note" name="note" rows="8" placeholder="e.g. Family shoot in late January, somewhere in Canberra — a rough idea is fine""></textarea>
+                <textarea id="bk-note" name="note" rows="8" placeholder="Anything else you'd like me to know""></textarea>
               </div>
               <p class="form-error hidden" id="form-error" role="alert"></p>
               
@@ -454,7 +478,7 @@
       var EMAIL = "chumalens@gmail.com";
       var FORMSPREE_ENDPOINT = "https://formspree.io/f/xkjbnaed";
 
-      var state = { courseId: null, sending: false };
+      var state = { courseId: null, sending: false, dateDecided: null, placeDecided: null };
       var courseOptionsEl = document.getElementById("course-options");
       var formEl = document.getElementById("details-form");
       var formErrorEl = document.getElementById("form-error");
@@ -500,6 +524,34 @@
         });
       }
 
+      var ynResets = [];
+      function wireYesNo(yesId, noId, inputId, key) {
+        var yes = document.getElementById(yesId);
+        var no = document.getElementById(noId);
+        var input = document.getElementById(inputId);
+        function pick(isYes) {
+          state[key] = isYes;
+          yes.classList.toggle("selected", isYes);
+          no.classList.toggle("selected", !isYes);
+          yes.setAttribute("aria-pressed", isYes ? "true" : "false");
+          no.setAttribute("aria-pressed", !isYes ? "true" : "false");
+          input.classList.toggle("hidden", !isYes);
+          if (isYes) input.focus();
+        }
+        yes.addEventListener("click", function () { pick(true); });
+        no.addEventListener("click", function () { pick(false); });
+        ynResets.push(function () {
+          state[key] = null;
+          yes.classList.remove("selected");
+          no.classList.remove("selected");
+          yes.setAttribute("aria-pressed", "false");
+          no.setAttribute("aria-pressed", "false");
+          input.classList.add("hidden");
+        });
+      }
+      wireYesNo("date-yes", "date-no", "bk-date", "dateDecided");
+      wireYesNo("place-yes", "place-no", "bk-place", "placeDecided");
+
       function showError(msg) {
         formErrorEl.textContent = msg;
         formErrorEl.classList.remove("hidden");
@@ -518,11 +570,13 @@
         var email = document.getElementById("bk-email").value.trim();
         var phone = document.getElementById("bk-phone").value.trim();
         var note = document.getElementById("bk-note").value.trim();
+        var dateText = document.getElementById("bk-date").value.trim();
+        var placeText = document.getElementById("bk-place").value.trim();
 
         if (!state.courseId) { showError("Please choose a session first."); return; }
         if (!name) { showError("Please enter your name."); return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError("Please enter a valid email address."); return; }
-        if (!note) { showError("Please tell me a little about your shoot — rough timing and what you're after is plenty."); return; }
+        if (!note) { showError("Please tell me a little about your shoot."); return; }
 
         var course = COURSES[state.courseId];
         var payload = {
@@ -532,6 +586,8 @@
           "Name": name,
           "Email": email,
           "Phone": phone || "—",
+          "Date": state.dateDecided === null ? "Not answered" : (state.dateDecided ? (dateText || "Decided") : "Not decided yet"),
+          "Location": state.placeDecided === null ? "Not answered" : (state.placeDecided ? (placeText || "Decided") : "Not decided yet"),
           "About the shoot": note
         };
 
@@ -567,6 +623,7 @@
         document.getElementById("flow").classList.remove("hidden");
         state.courseId = null;
         formEl.reset();
+        ynResets.forEach(function (r) { r(); });
         formEl.classList.add("hidden");
         clearError();
         renderCourses();
