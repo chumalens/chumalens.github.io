@@ -375,7 +375,7 @@
             <p id="success-text" style="margin-top:1rem;line-height:1.6;color:var(--dim)"></p>
             <div class="success-box">
               <p style="margin:0">Your enquiry has been sent — there's nothing more you need to do.</p>
-              <p style="margin:.75rem 0 0">I'll be in touch by email at <span id="success-email" style="font-weight:500"></span> to talk through the details.</p>
+              <p style="margin:.75rem 0 0">I'll be in touch by email from <span id="success-email" style="font-weight:500"></span> to talk through the details.</p>
               <p style="margin:.75rem 0 0">You'll also receive a short email confirming your enquiry has been received.</p>
             </div>
             <button type="button" class="btn-primary" id="again-btn" style="margin-top:2rem;width:100%">Make another enquiry</button>
@@ -553,7 +553,7 @@
           document.getElementById("success-text").textContent =
             "Thanks, " + first + ". Your enquiry about a " + course.label +
             " session has been sent. I'll be in touch by email to talk through the details.";
-          document.getElementById("success-email").textContent = email;
+          document.getElementById("success-email").textContent = EMAIL;
           document.getElementById("flow").classList.add("hidden");
           document.getElementById("success-panel").classList.remove("hidden");
           document.getElementById("book-heading").scrollIntoView({ behavior: "smooth" });
