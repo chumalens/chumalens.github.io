@@ -103,6 +103,7 @@
 
       /* Course cards */
       .cards { margin-top: 2rem; display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; }
+      #sessions .cards { grid-auto-rows: 1fr; }
       @media (min-width: 640px) { .cards { gap: 1.25rem; } }
       @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
       .card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: var(--surface-alt); }
@@ -254,6 +255,7 @@
 
       @media (max-width: 639px) {
         .card { aspect-ratio: 1 / 1; }
+        #sessions .card { aspect-ratio: auto; }
         .card-body { padding: .8125rem; }
         .card-body h3 { font-size: 1rem; }
         .card-blurb { font-size: .75rem; line-height: 1.4; margin-top: 0; }
